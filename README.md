@@ -1,41 +1,224 @@
-# YARNLYTICS v4 — local API prototype
-Preserves v3 CLI and original database. New C++ API uses Boost.Asio/Beast/JSON and SQLite. Run only on localhost; no authentication or production hardening. Back up database before replacing files. Existing v3 database can be passed as first argument. API expects v3 schema.
+YARNLYTICS — Smart Yarn Management and Project Planning System
+**Create more. Waste less.**
 
-Windows PowerShell from extracted folder (fresh build directory):
+Version: V7 | ICT Semester Project | SEECS, NUST
+## 1. Project Overview
+YARNLYTICS is a web-based yarn management and project planning application designed for crochet and knitting enthusiasts. It helps users estimate yarn requirements, manage their existing yarn inventory, calculate project costs and discover suitable projects based on available materials.
+
+The primary objective of YARNLYTICS is to reduce yarn wastage, simplify craft planning and support informed purchasing decisions through computational estimation and inventory management.
+
+The application combines a C++ backend, an interactive web interface and a SQLite database to provide an integrated craft planning platform.
+
+##Key Features
+
+- **Project Studio:** Recommends suitable projects based on available yarn, material, thickness and craft type.
+- **Swatch Calculator:** Estimates yarn requirements using measured swatch dimensions and weight.
+- **Pattern Calculator:** Calculates yarn requirements for selected project specifications.
+- **Multi-Yarn Estimator:** Estimates yarn consumption, skein quantities and costs for multiple materials and colours.
+- **Multi-Yarn Studio:** Generates project suggestions and allocates compatible yarn resources.
+- **Yarn Stash Management:** Allows users to add, edit, remove and track yarn inventory.
+- **Consumption History:** Records yarn usage and supports depleted inventory management.
+- **History and Analytics:** Displays previous calculations and yarn-related statistics.
+- **Project Journal:** Supports project documentation and progress tracking.
+- **Toolbox:** Provides colour palette, yarn substitution and unit conversion tools.
+- **Interactive Interface:** Includes responsive styling, animated visual elements and adjustable motion preferences.
+
+## 2. Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| C++17 | Backend logic, calculations and algorithms |
+| HTML5 | Website structure |
+| CSS3 | Interface styling, responsiveness and animations |
+| JavaScript | Frontend interactivity and API communication |
+| SQLite | Database and persistent data management |
+| Boost.Asio | Network communication |
+| Boost.Beast | HTTP server and request handling |
+| Boost.JSON | JSON data processing |
+| CMake | Build configuration |
+| vcpkg | C++ dependency management |
+| Python | Automated backend and API testing |
+| Docker | Application containerization |
+| Caddy | Reverse proxy and authentication |
+| GitHub | Source code management and version control |
+| Railway | Cloud deployment and hosting |
+
+## 3. System Architecture
+
+The application follows a client-server architecture consisting of three primary layers:
+
+1. **Presentation Layer:** HTML, CSS and JavaScript provide the interactive user interface.
+2. **Application Layer:** The C++ backend processes HTTP requests, performs calculations and generates project recommendations.
+3. **Data Layer:** SQLite stores reference records, inventory, calculation history and project information.
+
+The frontend communicates with the backend through HTTP API requests using JSON-formatted data.
+
+For cloud deployment, Docker packages the application, Caddy provides reverse proxy and authentication functionality, and Railway hosts the service.
+
+## 4. Setup and Run Instructions
+
+### Prerequisites
+
+For local Windows execution, install:
+
+- Microsoft Visual Studio with Desktop Development with C++.
+- CMake.
+- vcpkg.
+- A C++17-compatible compiler.
+- A modern web browser.
+
+Python is optional and is required only for running the automated test scripts.
+
+### Step 1: Download the Repository
+
+Clone the repository using Git:
+
 ```
-$cmake = 'C:\Program Files\Microsoft Visual Studio\18\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe'
-& $cmake -S . -B build-v4 -A x64 '-DCMAKE_TOOLCHAIN_FILE=C:/Program Files/Microsoft Visual Studio/18/Community/VC/vcpkg/scripts/buildsystems/vcpkg.cmake'
-& $cmake --build build-v4 --config Release
-.\build-v4\Release\YarnlyticsAPI.exe
+git clone https://github.com/manahilfatima90905-star/Yarnlytics.git
+cd Yarnlytics
 ```
-New Boost dependencies are installed by vcpkg. Windows build not verified. Linux: `cmake -S . -B build && cmake --build build` with Boost headers and SQLite development package installed. Run `python test_backend.py build/Yarnlytics` and `python test_api.py build/YarnlyticsAPI`.
 
-All API routes use POST JSON at http://127.0.0.1:8080. Example PowerShell:
+Alternatively, download the repository as a ZIP file from GitHub and extract its contents.
+
+Access permission is required because the repository is private.
+
+### Step 2: Launch the Application on Windows
+
+Open PowerShell inside the extracted project directory and execute:
+
 ```
-Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8080/reverse -ContentType application/json -Body '{"material":"Cotton","thickness":"DK","grams":100}'
+powershell -ExecutionPolicy Bypass -File .\Launch_YARNLYTICS.ps1
 ```
-See test_api.py for exact payloads. Routes: /swatch, /pattern, /reverse, /stash, /stash/add, /stash/use, /history, /feedback, /analytics, /reference/add, /benchmark. Dimensions metric cm or imperial inches for estimates; weights g or oz respectively; skein metres always metres. Reverse and measured references metric only. Colours share the same skein specification and price. /reference/add accepts user-supplied measured data with provenance; it does not verify provenance independently. Knitting requires compatible measured references. API feedback records actual consumption but does not automatically promote it to a reference; v3 CLI retains its original consent workflow. API model selected on original-record leave-one-out error, not independent validation; reference spread is not calibrated confidence. Reverse resizing assumes uniform density and proportional dimensions; greedy combination is not globally optimal. No new real observations fabricated. Browser frontend and same-origin serving/CORS not implemented. CLI still uses v3 predictor. Existing source is included by API for database helpers, not fully modularized. Tests are finite, not a guarantee of correctness.
 
-## V5 website
-Extract into a separate folder. Stop the old V4 server with Ctrl+C. From the V5 project root use the same CMake commands above (replace build-v4 with build), then run .\build\Release\YarnlyticsAPI.exe and open http://127.0.0.1:8080/ in your browser. Keep the terminal open. The website is served by C++ on the same origin. Google Fonts require internet; fallback fonts work offline. Existing greedy combination logic is retained for now. Browser UI supports manual reverse planning for one compatible yarn category at a time. Feedback does not automatically train the predictor. Windows and visual browser testing pending. Do not expose this local server publicly.
+The provided launch script handles the local build and application startup.
 
-## V6 upgrade and verification
-- API reverse planning now uses bounded subset-sum (up to 20,000 capacity bins, one use per reference). Conservative rounding prevents over-allocation; this is approximate and does not guarantee the continuous optimum. Legacy console behavior remains unchanged.
-- Query strings are stripped before route matching; favicon served locally. Frontend uses offline font fallbacks rather than blocking on external Google Fonts. Approved font files are not bundled; install locally if desired.
-- Stronger homepage motion, animated utilization counter, stitched outlines, responsive adjustments, keyboard focus and reduced-motion support. Browser visual acceptance is pending.
-- Original database copied unchanged. Tests use temporary copies. Simulated reference data is not real-world validation. No new measured records fabricated.
-- Linux CMake build and backend/API suites passed. Browser automation was blocked by environment policy; run `python test_browser.py <absolute API executable path>` with Playwright and Chromium installed on a permitted machine. Windows build and visual verification remain pending.
+Wait until the terminal indicates that the API is ready.
 
-### Windows launch (PowerShell, from extracted project folder)
-```powershell
-$vs = "C:\Program Files\Microsoft Visual Studio\18\Community"
-$cmake = Join-Path $vs "Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe"
-$tc = Join-Path $vs "VC\vcpkg\scripts\buildsystems\vcpkg.cmake"
-& $cmake -S . -B build -A x64 "-DCMAKE_TOOLCHAIN_FILE=$tc"
-& $cmake --build build --config Release
-.\build\Release\YarnlyticsAPI.exe
+### Step 3: Open the Website
+
+Open the following address in a web browser:
+
+http://127.0.0.1:8080/
+
+Keep the application terminal running while using the website.
+
+To stop the local server, press Ctrl+C in the terminal.
+
+### Linux Setup
+
+Install a C++17-compatible compiler, CMake, the required Boost libraries and SQLite development dependencies.
+
+From the project directory, run:
+
 ```
-Open http://127.0.0.1:8080/ manually. Keep terminal open. Stop previous server first. Adjust Visual Studio path if necessary. Back up your live database before replacing anything.
+cmake -S . -B build
+cmake --build build
+./build/YarnlyticsAPI
+```
 
-## V7 release candidate
-Stop old servers. Extract the entire V7 folder. From PowerShell in that folder run `powershell -ExecutionPolicy Bypass -File .\Launch_YARNLYTICS.ps1`. Open the plain localhost URL only after API ready. Footer must read V7. Motion toggle cycles auto/on/off; on explicitly enables animation even if OS prefers reduced motion. Native cursor remains in inputs and on touch. V7 adds multi-section swatch/reference estimation, multi-colour inventory allocation, separate compatible-material project collections, stash editing and depletion history, project journal, palette and substitution tools, instructions and About. The migration adds tables and triggers without replacing original reference data. Back up live database before replacing the bundled database with your own. Multi-yarn planner does not generate mixed-fiber garment patterns; it allocates matching fiber/weight and offers separate pieces for other types. Each estimator section rounds independently. No AI pattern import or 3D try-on. Original simulated records are not independent accuracy evidence. Browser navigation was blocked by environment policy; Windows and visual acceptance remain pending.
+Open http://127.0.0.1:8080/ in a browser.
+
+The local API is intended for localhost use. For public hosting, use the protected deployment configuration.
+
+## 5. Live Website
+
+YARNLYTICS is deployed on Railway and can be accessed at:
+
+https://yarnlytics-production.up.railway.app
+
+The hosted application is password-protected. Login credentials are provided separately to authorized users.
+
+Cloud deployment configuration is included in the repository. Refer to DEPLOY.md for deployment-specific instructions.
+
+## 6. Project Structure
+
+```
+Yarnlytics/
+├── web/
+│   ├── index.html
+│   ├── style.css
+│   ├── app.js
+│   ├── favicon.svg
+│   └── needle.svg
+├── main.cpp
+├── api.cpp
+├── v7.hpp
+├── CMakeLists.txt
+├── vcpkg.json
+├── YARNLYTICS.db
+├── YARNLYTICS_clean.csv
+├── Launch_YARNLYTICS.ps1
+├── Dockerfile
+├── Caddyfile
+├── start.sh
+├── DEPLOY.md
+├── test_backend.py
+├── test_api.py
+├── test_browser.py
+├── test_v7.py
+└── README.md
+```
+
+## 7. Calculation Methodology
+
+The swatch-based estimation method calculates yarn requirements by determining the yarn weight per unit area of a measured fabric sample.
+
+**Yarn density = Swatch weight / Swatch area**
+
+**Base yarn requirement = Project area × Yarn density × Correction factor**
+
+**Final yarn requirement = Base yarn requirement × (1 + Safety margin / 100)**
+
+The estimated requirement is used to calculate yarn length, purchasing quantities and project costs.
+
+The project recommendation system uses compatible reference records and available yarn quantities to suggest suitable projects while attempting to minimize unused yarn.
+
+## 8. Testing and Verification
+
+The project includes automated backend, API and browser test scripts.
+
+Manual testing of the deployed application has demonstrated:
+
+- Successful cloud deployment.
+- Password-protected website access.
+- Successful yarn inventory creation.
+- Project Studio calculations.
+- Multi-yarn estimation, including yarn weight, safety margin, skein quantity, length and cost.
+- Project recommendations and shortage calculations.
+
+Additional testing is required for complete mixed-material allocation, database persistence across redeployment and comprehensive browser compatibility.
+
+## 9. Limitations
+
+- Yarn requirements are estimates and may vary with individual tension, stitch technique and material properties.
+- The original reference dataset contains simulated records and does not constitute independent real-world validation.
+- Project recommendations depend on compatible reference data.
+- The optimization algorithm is approximate and does not guarantee a globally optimal solution.
+- The current hosted version uses shared demonstration access rather than separate personal user accounts.
+- Cloud availability depends on the hosting plan.
+
+## 10. Future Improvements
+
+- Individual user accounts and personalized inventories.
+- Expansion of experimentally measured reference data.
+- Improved project recommendation and optimization algorithms.
+- Pattern import and additional craft planning tools.
+- Further accessibility and mobile interface improvements.
+
+## 11. Development Team
+
+- Zaib Fatima
+- Hamail Ahmad
+- Manahil Fatima
+
+**School:** School of Electrical Engineering and Computer Science (SEECS)
+
+**University:** National University of Sciences and Technology (NUST)
+
+**Course:** Information and Communication Technology (ICT)
+
+---
+
+**YARNLYTICS V7**
+
+*Create more. Waste less.*
