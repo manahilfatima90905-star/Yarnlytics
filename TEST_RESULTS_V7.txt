@@ -1,0 +1,22 @@
+PASS swatch and history insertion
+PASS history display
+PASS pattern case normalization
+PASS reverse ranking and margin
+PASS reverse no matches
+PASS feedback insert and withdrawal
+PASS stash add/view and invalid inputs
+PASS stash precision, integer IDs and overdraft
+PASS original data preservation and integrity
+Benchmark {'models': [{'model': 0, 'mape': 24.14452654546674, 'evaluated': 100}, {'model': 1, 'mape': 18.82185958701375, 'evaluated': 100}, {'model': 2, 'mape': 27.31454563713282, 'evaluated': 100}, {'model': 3, 'mape': 31.16897870198277, 'evaluated': 100}], 'selected': 1}
+PASS swatch, colours, invalid inputs
+PASS pattern, isolated knitting reference
+PASS reverse, resizing, shopping, combination, stash
+PASS feedback, history, analytics, integrity, unknown route
+PASS depleted stash removal and history
+PASS stash edit and removal
+PASS mixed material estimation and invalid area
+PASS multi-yarn allocations
+PASS journal persistence
+PASS original reference count and integrity
+PASS JS syntax
+Browser: blocked by administrator policy; Windows untested.

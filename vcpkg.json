@@ -1,0 +1,12 @@
+{
+  "name": "yarnlytics",
+  "version-string": "5.0.0",
+  "builtin-baseline": "97085b00efdb109e522b6a19ee6261358b3a7b31",
+  "dependencies": [
+    "sqlite3",
+    "boost-asio",
+    "boost-beast",
+    "boost-json",
+    "boost-system"
+  ]
+}

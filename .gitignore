@@ -1,0 +1,7 @@
+build/
+.git/
+.env
+*.exe
+*.dll
+*.db-wal
+*.db-shm
